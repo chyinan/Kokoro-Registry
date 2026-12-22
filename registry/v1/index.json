@@ -28,29 +28,6 @@
     },
     {
       "content_type": "character",
-      "id": "kokoro",
-      "name": "Kokoro",
-      "version": "1.0.0",
-      "author": "Kokoro Engine",
-      "description": "A warm daily companion who remembers the small things and makes space for unhurried conversation.",
-      "preview": [],
-      "engine_version": ">=0.3.1, <0.5.0",
-      "download_url": "https://github.com/chyinan/Kokoro-Registry/releases/download/packages/kokoro-1.0.0.zip",
-      "archive_size": 2585,
-      "sha256": "4eaed046e4546bd8c9ab10d9a63d252cd218f33995236b6acf70cacd587c4d8b",
-      "trust": "official",
-      "trust_source": "https://raw.githubusercontent.com/chyinan/Kokoro-Registry/main/registry/v1/index.json",
-      "registry_identity": "github.com/chyinan/Kokoro-Registry/registry-v1",
-      "permissions": [],
-      "recommendations": {
-        "vision": false,
-        "memory": true,
-        "mcp_servers": [],
-        "bot_platforms": []
-      }
-    },
-    {
-      "content_type": "character",
       "id": "mio",
       "name": "澪",
       "version": "1.0.0",
