@@ -76,14 +76,40 @@
       "content_type": "mod",
       "id": "amber-break",
       "name": "琥珀午后",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "author": "Kokoro Engine",
       "description": "琥珀色高光与暖棕色面板。",
+      "locales": {
+        "zh": {
+          "name": "琥珀午后",
+          "description": "琥珀色高光与暖棕色面板。"
+        },
+        "zh-TW": {
+          "name": "琥珀午後",
+          "description": "琥珀色亮點搭配暖棕色面板。"
+        },
+        "en": {
+          "name": "Amber Afternoon",
+          "description": "Amber highlights and warm brown panels."
+        },
+        "ja": {
+          "name": "琥珀の午後",
+          "description": "琥珀色のアクセントと温かみのある茶色のパネル。"
+        },
+        "ko": {
+          "name": "호박빛 오후",
+          "description": "호박빛 강조색과 따뜻한 갈색 패널을 조합했어요."
+        },
+        "ru": {
+          "name": "Янтарный полдень",
+          "description": "Янтарные акценты на тёплых коричневых панелях."
+        }
+      },
       "preview": [],
       "engine_version": ">=0.4.6, <0.5.0",
-      "download_url": "https://github.com/chyinan/Kokoro-Registry/releases/download/packages/amber-break-1.1.0.zip",
-      "archive_size": 2018,
-      "sha256": "1278643376ca8a740b51ded0e495a223280ba43511f61d20730276e626408433",
+      "download_url": "https://github.com/chyinan/Kokoro-Registry/releases/download/packages/amber-break-1.1.1.zip",
+      "archive_size": 2842,
+      "sha256": "ec34505202f2a57792cef99e5bf7eb837767b76e81cef057bd757a30c43c9ac4",
       "trust": "official",
       "trust_source": "https://raw.githubusercontent.com/chyinan/Kokoro-Registry/main/registry/v1/index.json",
       "registry_identity": "github.com/chyinan/Kokoro-Registry/registry-v1",
@@ -99,14 +125,40 @@
       "content_type": "mod",
       "id": "companion-letters",
       "name": "来自她的信",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "author": "Kokoro Engine",
       "description": "挑选一段共同记忆，请角色写信，保存在本地信箱。",
+      "locales": {
+        "zh": {
+          "name": "来自她的信",
+          "description": "挑选一段共同记忆，请角色写信，保存在本地信箱。"
+        },
+        "zh-TW": {
+          "name": "來自她的信",
+          "description": "選一段共同記憶，請角色寫信，收藏在本機信箱。"
+        },
+        "en": {
+          "name": "A letter from her",
+          "description": "Choose a shared memory and save a personal letter from your companion in your local inbox."
+        },
+        "ja": {
+          "name": "彼女からの手紙",
+          "description": "思い出を一つ選び、キャラクターからの手紙を端末の受信箱に保存します。"
+        },
+        "ko": {
+          "name": "그녀의 편지",
+          "description": "추억을 고르면 캐릭터가 편지를 써서 기기의 편지함에 저장해요."
+        },
+        "ru": {
+          "name": "Письма от неё",
+          "description": "Выберите общее воспоминание и сохраните письмо персонажа на устройстве."
+        }
+      },
       "preview": [],
       "engine_version": ">=0.4.6, <0.5.0",
-      "download_url": "https://github.com/chyinan/Kokoro-Registry/releases/download/packages/companion-letters-1.0.0.zip",
-      "archive_size": 1718,
-      "sha256": "fe5608b4b8dd8678e237772ed539811cad0049b79dca7aab42332c625c10f086",
+      "download_url": "https://github.com/chyinan/Kokoro-Registry/releases/download/packages/companion-letters-1.0.1.zip",
+      "archive_size": 2760,
+      "sha256": "fcc30fe2f76a595b34a74433cb4f7f597dddecd0ebecb8d5694e31d75ed74d83",
       "trust": "official",
       "trust_source": "https://raw.githubusercontent.com/chyinan/Kokoro-Registry/main/registry/v1/index.json",
       "registry_identity": "github.com/chyinan/Kokoro-Registry/registry-v1",
@@ -122,14 +174,40 @@
       "content_type": "mod",
       "id": "daily-fortune",
       "name": "每日抽签",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "author": "Kokoro Engine",
       "description": "每天抽一支签，收下角色给你的小建议。",
+      "locales": {
+        "zh": {
+          "name": "每日抽签",
+          "description": "每天抽一支签，收下角色给你的小建议。"
+        },
+        "zh-TW": {
+          "name": "每日抽籤",
+          "description": "每天抽一支籤，收下角色的小建議。"
+        },
+        "en": {
+          "name": "Daily fortune",
+          "description": "Draw a daily fortune with a suggestion from your companion."
+        },
+        "ja": {
+          "name": "今日のおみくじ",
+          "description": "毎日おみくじを引いて、キャラクターから一言アドバイスをもらえます。"
+        },
+        "ko": {
+          "name": "오늘의 운세",
+          "description": "매일 운세를 뽑고 캐릭터의 조언을 받아 보세요."
+        },
+        "ru": {
+          "name": "Удача дня",
+          "description": "Получайте предсказание и совет от персонажа каждый день."
+        }
+      },
       "preview": [],
       "engine_version": ">=0.4.6, <0.5.0",
-      "download_url": "https://github.com/chyinan/Kokoro-Registry/releases/download/packages/daily-fortune-1.0.0.zip",
-      "archive_size": 1692,
-      "sha256": "d32d03306054a2747b0d10dc1bfbef302636075ef5c8bb18fa179fb8a675ef4a",
+      "download_url": "https://github.com/chyinan/Kokoro-Registry/releases/download/packages/daily-fortune-1.0.1.zip",
+      "archive_size": 2599,
+      "sha256": "0b6960c1f7be0c6d4921ae60a88f6eaa8c2a21445b588e29c03d86461b1f4783",
       "trust": "official",
       "trust_source": "https://raw.githubusercontent.com/chyinan/Kokoro-Registry/main/registry/v1/index.json",
       "registry_identity": "github.com/chyinan/Kokoro-Registry/registry-v1",
@@ -145,14 +223,40 @@
       "content_type": "mod",
       "id": "daily-greetings",
       "name": "早安与晚安",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "author": "Kokoro Engine",
       "description": "按本地时间送上问候，自定义早晚时段。",
+      "locales": {
+        "zh": {
+          "name": "早安与晚安",
+          "description": "按本地时间送上问候，自定义早晚时段。"
+        },
+        "zh-TW": {
+          "name": "早安與晚安",
+          "description": "自訂早晚問候的時間，以當地時間為準。"
+        },
+        "en": {
+          "name": "Morning & night",
+          "description": "Set local times for morning greetings and goodnight messages."
+        },
+        "ja": {
+          "name": "朝と夜の挨拶",
+          "description": "朝と夜の挨拶を届ける時刻を現地時間で設定できます。"
+        },
+        "ko": {
+          "name": "아침과 저녁 인사",
+          "description": "현지 시간에 맞춰 아침과 저녁 인사 시간을 정해요."
+        },
+        "ru": {
+          "name": "Утро и вечер",
+          "description": "Выберите местное время для утренних и вечерних приветствий."
+        }
+      },
       "preview": [],
       "engine_version": ">=0.4.6, <0.5.0",
-      "download_url": "https://github.com/chyinan/Kokoro-Registry/releases/download/packages/daily-greetings-1.0.0.zip",
-      "archive_size": 1699,
-      "sha256": "b6bdd4ce8f0d7f59913ef77667fe202c48998903fed4be3def81e856b6326c46",
+      "download_url": "https://github.com/chyinan/Kokoro-Registry/releases/download/packages/daily-greetings-1.0.1.zip",
+      "archive_size": 2617,
+      "sha256": "312f0576b829fcfefad5b5e74f5d9c36070d527970213483cf9e45d2ae82b675",
       "trust": "official",
       "trust_source": "https://raw.githubusercontent.com/chyinan/Kokoro-Registry/main/registry/v1/index.json",
       "registry_identity": "github.com/chyinan/Kokoro-Registry/registry-v1",
@@ -168,14 +272,40 @@
       "content_type": "mod",
       "id": "focus-timer",
       "name": "专注钟",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "author": "Kokoro Engine",
       "description": "自由搭配主题，支持 10、25、50 分钟专注和短休息。",
+      "locales": {
+        "zh": {
+          "name": "专注钟",
+          "description": "自由搭配主题，支持 10、25、50 分钟专注和短休息。"
+        },
+        "zh-TW": {
+          "name": "專注鐘",
+          "description": "搭配任意主題，支援 10、25、50 分鐘專注和短暫休息。"
+        },
+        "en": {
+          "name": "Focus timer",
+          "description": "Choose a 10, 25 or 50 minute focus session with a short break. Works with any theme."
+        },
+        "ja": {
+          "name": "集中タイマー",
+          "description": "どのテーマでも使える、10・25・50分の集中タイマー。短い休憩も取れます。"
+        },
+        "ko": {
+          "name": "집중 타이머",
+          "description": "어떤 테마에서든 10분, 25분, 50분 집중과 짧은 휴식을 설정해요."
+        },
+        "ru": {
+          "name": "Таймер фокуса",
+          "description": "Сеансы на 10, 25 или 50 минут с короткими перерывами. Подходит к любой теме."
+        }
+      },
       "preview": [],
       "engine_version": ">=0.4.6, <0.5.0",
-      "download_url": "https://github.com/chyinan/Kokoro-Registry/releases/download/packages/focus-timer-1.0.0.zip",
-      "archive_size": 1962,
-      "sha256": "33d18166fdbe096233c26daad54c76bb9fbfd80d26acabd03b4b24df140310ca",
+      "download_url": "https://github.com/chyinan/Kokoro-Registry/releases/download/packages/focus-timer-1.0.1.zip",
+      "archive_size": 2976,
+      "sha256": "fde23055d8acafab4c4e776b12d4de5f8957fe890d9a62b3c266875d5482e217",
       "trust": "official",
       "trust_source": "https://raw.githubusercontent.com/chyinan/Kokoro-Registry/main/registry/v1/index.json",
       "registry_identity": "github.com/chyinan/Kokoro-Registry/registry-v1",
@@ -191,14 +321,40 @@
       "content_type": "mod",
       "id": "joint-diary",
       "name": "共同日记",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "author": "Kokoro Engine",
       "description": "把本次对话写成角色视角的日记，按日期收藏。",
+      "locales": {
+        "zh": {
+          "name": "共同日记",
+          "description": "把本次对话写成角色视角的日记，按日期收藏。"
+        },
+        "zh-TW": {
+          "name": "共同日記",
+          "description": "由角色記錄這次對話，按日期收藏日記。"
+        },
+        "en": {
+          "name": "Shared journal",
+          "description": "Save dated journal entries written from your companion’s perspective about your conversation."
+        },
+        "ja": {
+          "name": "ふたりの日記",
+          "description": "会話をキャラクターの視点で日記にまとめ、日付ごとに保存します。"
+        },
+        "ko": {
+          "name": "공동 일기",
+          "description": "대화를 캐릭터의 시선으로 일기에 담아 날짜별로 저장해요."
+        },
+        "ru": {
+          "name": "Общий дневник",
+          "description": "Сохраняйте записи о разговорах от лица персонажа по датам."
+        }
+      },
       "preview": [],
       "engine_version": ">=0.4.6, <0.5.0",
-      "download_url": "https://github.com/chyinan/Kokoro-Registry/releases/download/packages/joint-diary-1.0.0.zip",
-      "archive_size": 1697,
-      "sha256": "d63719b9225b6f8265894d7438036c8233ef9649a1c6492604ca118d72bc303e",
+      "download_url": "https://github.com/chyinan/Kokoro-Registry/releases/download/packages/joint-diary-1.0.1.zip",
+      "archive_size": 2670,
+      "sha256": "dca17c367cddb29393f440aea22fef98c25ee0674978fe2aeb7500c2fabf7737",
       "trust": "official",
       "trust_source": "https://raw.githubusercontent.com/chyinan/Kokoro-Registry/main/registry/v1/index.json",
       "registry_identity": "github.com/chyinan/Kokoro-Registry/registry-v1",
@@ -214,14 +370,40 @@
       "content_type": "mod",
       "id": "lunar-desk",
       "name": "月海书桌",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "author": "Kokoro Engine",
       "description": "淡紫色高光与深蓝紫色面板。",
+      "locales": {
+        "zh": {
+          "name": "月海书桌",
+          "description": "淡紫色高光与深蓝紫色面板。"
+        },
+        "zh-TW": {
+          "name": "月海書桌",
+          "description": "淡紫色亮點搭配深藍紫色面板。"
+        },
+        "en": {
+          "name": "Lunar Desk",
+          "description": "Pale violet accents on deep indigo panels."
+        },
+        "ja": {
+          "name": "月の海の机",
+          "description": "濃い藍色のパネルに淡い紫のアクセント。"
+        },
+        "ko": {
+          "name": "달빛 책상",
+          "description": "짙은 남보라색 패널에 연보라색으로 포인트를 줬어요."
+        },
+        "ru": {
+          "name": "Лунное море",
+          "description": "Сиреневые акценты на тёмно-синих панелях."
+        }
+      },
       "preview": [],
       "engine_version": ">=0.4.6, <0.5.0",
-      "download_url": "https://github.com/chyinan/Kokoro-Registry/releases/download/packages/lunar-desk-1.1.0.zip",
-      "archive_size": 2019,
-      "sha256": "37ed1ba9df6af973fbb9f03e3f4c02b0cc543a33c76a808836522e9ee5e1fb51",
+      "download_url": "https://github.com/chyinan/Kokoro-Registry/releases/download/packages/lunar-desk-1.1.1.zip",
+      "archive_size": 2818,
+      "sha256": "90543537b12a4a3089a26e3050d95340d28105858a7c57f0bda1d98cc67f34e3",
       "trust": "official",
       "trust_source": "https://raw.githubusercontent.com/chyinan/Kokoro-Registry/main/registry/v1/index.json",
       "registry_identity": "github.com/chyinan/Kokoro-Registry/registry-v1",
@@ -237,14 +419,40 @@
       "content_type": "mod",
       "id": "memory-capsule",
       "name": "记忆胶囊",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "author": "Kokoro Engine",
       "description": "给未来的自己留一段话，到约定的日期再开启。",
+      "locales": {
+        "zh": {
+          "name": "记忆胶囊",
+          "description": "给未来的自己留一段话，到约定的日期再开启。"
+        },
+        "zh-TW": {
+          "name": "記憶膠囊",
+          "description": "給未來的自己留一段話，到約定的日子再開啟。"
+        },
+        "en": {
+          "name": "Time capsule",
+          "description": "Leave a message for your future self and open it on the date you choose."
+        },
+        "ja": {
+          "name": "タイムカプセル",
+          "description": "未来の自分にメッセージを残し、指定した日に開きます。"
+        },
+        "ko": {
+          "name": "기억 캡슐",
+          "description": "미래의 나에게 메시지를 남기고 정해진 날에 열어 보세요."
+        },
+        "ru": {
+          "name": "Капсула времени",
+          "description": "Напишите послание себе в будущее и откройте его в выбранную дату."
+        }
+      },
       "preview": [],
       "engine_version": ">=0.4.6, <0.5.0",
-      "download_url": "https://github.com/chyinan/Kokoro-Registry/releases/download/packages/memory-capsule-1.0.0.zip",
-      "archive_size": 1703,
-      "sha256": "9ba35b0327a0ac3b99f081903e4be9432a0a61b23668daa58a5d467bd870640a",
+      "download_url": "https://github.com/chyinan/Kokoro-Registry/releases/download/packages/memory-capsule-1.0.1.zip",
+      "archive_size": 2662,
+      "sha256": "9dd2563380f3b4278936a7a479b50c92097db903a67e384549ecd05b6781a349",
       "trust": "official",
       "trust_source": "https://raw.githubusercontent.com/chyinan/Kokoro-Registry/main/registry/v1/index.json",
       "registry_identity": "github.com/chyinan/Kokoro-Registry/registry-v1",
@@ -260,14 +468,40 @@
       "content_type": "mod",
       "id": "music-companion",
       "name": "音乐陪听",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "author": "Kokoro Engine",
       "description": "读取当前曲名和歌手，邀请角色聊聊这首歌。",
+      "locales": {
+        "zh": {
+          "name": "音乐陪听",
+          "description": "读取当前曲名和歌手，邀请角色聊聊这首歌。"
+        },
+        "zh-TW": {
+          "name": "音樂陪聽",
+          "description": "讀取正在播放的曲名和歌手，邀請角色聊聊這首歌。"
+        },
+        "en": {
+          "name": "Listen together",
+          "description": "See the current track and artist, then ask your companion about the song."
+        },
+        "ja": {
+          "name": "一緒に聴く",
+          "description": "再生中の曲名とアーティストを取得し、その曲について一緒に話します。"
+        },
+        "ko": {
+          "name": "함께 듣기",
+          "description": "재생 중인 곡명과 가수를 확인하고 캐릭터와 음악 이야기를 나눠요."
+        },
+        "ru": {
+          "name": "Слушаем вместе",
+          "description": "Узнайте название и исполнителя текущего трека и обсудите его с персонажем."
+        }
+      },
       "preview": [],
       "engine_version": ">=0.4.6, <0.5.0",
-      "download_url": "https://github.com/chyinan/Kokoro-Registry/releases/download/packages/music-companion-1.0.0.zip",
-      "archive_size": 1702,
-      "sha256": "637458ef3f1462e5d1dcc4d067af4c246312c414a093780404cae3296f0941c9",
+      "download_url": "https://github.com/chyinan/Kokoro-Registry/releases/download/packages/music-companion-1.0.1.zip",
+      "archive_size": 2712,
+      "sha256": "3d5fc828f0aa2e6bdd3966fb4d051030e0e9dc1283bf47b0da515eeca88ec0c1",
       "trust": "official",
       "trust_source": "https://raw.githubusercontent.com/chyinan/Kokoro-Registry/main/registry/v1/index.json",
       "registry_identity": "github.com/chyinan/Kokoro-Registry/registry-v1",
@@ -283,14 +517,40 @@
       "content_type": "mod",
       "id": "pine-study",
       "name": "松间自习室",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "author": "Kokoro Engine",
       "description": "松绿色高光与深绿面板。",
+      "locales": {
+        "zh": {
+          "name": "松间自习室",
+          "description": "松绿色高光与深绿面板。"
+        },
+        "zh-TW": {
+          "name": "松間自習室",
+          "description": "松綠色亮點搭配深綠色面板。"
+        },
+        "en": {
+          "name": "Pine Study",
+          "description": "Pine green accents on dark green panels."
+        },
+        "ja": {
+          "name": "松林の自習室",
+          "description": "深緑のパネルと松葉色のアクセント。"
+        },
+        "ko": {
+          "name": "솔숲 자습실",
+          "description": "짙은 녹색 패널과 솔잎빛 강조색을 조합했어요."
+        },
+        "ru": {
+          "name": "Сосновый кабинет",
+          "description": "Хвойные оттенки на тёмно-зелёных панелях."
+        }
+      },
       "preview": [],
       "engine_version": ">=0.4.6, <0.5.0",
-      "download_url": "https://github.com/chyinan/Kokoro-Registry/releases/download/packages/pine-study-1.1.0.zip",
-      "archive_size": 2019,
-      "sha256": "049404209a6958916ff654df637bf8ac4a44ff5d9ff8b5e920b78df3de8203e2",
+      "download_url": "https://github.com/chyinan/Kokoro-Registry/releases/download/packages/pine-study-1.1.1.zip",
+      "archive_size": 2814,
+      "sha256": "4b5721377caee113ac7067b0b484cdcf35a63da0fc980c7aa2f7deff9ee4a3eb",
       "trust": "official",
       "trust_source": "https://raw.githubusercontent.com/chyinan/Kokoro-Registry/main/registry/v1/index.json",
       "registry_identity": "github.com/chyinan/Kokoro-Registry/registry-v1",
@@ -306,14 +566,40 @@
       "content_type": "mod",
       "id": "rose-mist",
       "name": "蔷薇薄雾",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "author": "Kokoro Engine",
       "description": "雾粉色高光与暗莓色面板，给夜晚的对话一点暖意。",
+      "locales": {
+        "zh": {
+          "name": "蔷薇薄雾",
+          "description": "雾粉色高光与暗莓色面板，给夜晚的对话一点暖意。"
+        },
+        "zh-TW": {
+          "name": "薔薇薄霧",
+          "description": "霧粉色與深莓色面板，為夜晚的對話增添暖意。"
+        },
+        "en": {
+          "name": "Rose Mist",
+          "description": "Soft pink highlights and dark berry tones for evening conversations."
+        },
+        "ja": {
+          "name": "薔薇の霞",
+          "description": "淡いピンクと深いベリー色で夜の会話を温かく彩ります。"
+        },
+        "ko": {
+          "name": "장미 안개",
+          "description": "차분한 분홍색과 짙은 베리색으로 저녁 대화에 온기를 더해요."
+        },
+        "ru": {
+          "name": "Розовая дымка",
+          "description": "Мягкие розовые акценты и тёмные ягодные тона для вечерних бесед."
+        }
+      },
       "preview": [],
       "engine_version": ">=0.4.6, <0.5.0",
-      "download_url": "https://github.com/chyinan/Kokoro-Registry/releases/download/packages/rose-mist-1.0.0.zip",
-      "archive_size": 2057,
-      "sha256": "25e0f625443f38f07d75011b20c7a3ea0860ac3dc66104914647ec36cdc86516",
+      "download_url": "https://github.com/chyinan/Kokoro-Registry/releases/download/packages/rose-mist-1.0.1.zip",
+      "archive_size": 2997,
+      "sha256": "7bacfaacca3aaeaf60afe7779516aae0631388c963d6fdc8bf500eb1d0df8b33",
       "trust": "official",
       "trust_source": "https://raw.githubusercontent.com/chyinan/Kokoro-Registry/main/registry/v1/index.json",
       "registry_identity": "github.com/chyinan/Kokoro-Registry/registry-v1",
@@ -329,14 +615,40 @@
       "content_type": "mod",
       "id": "smart-reminders",
       "name": "智能提醒",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "author": "Kokoro Engine",
       "description": "用“明天 9:00 开会”或“20分钟后取快递”设置提醒。",
+      "locales": {
+        "zh": {
+          "name": "智能提醒",
+          "description": "用“明天 9:00 开会”或“20分钟后取快递”设置提醒。"
+        },
+        "zh-TW": {
+          "name": "智慧提醒",
+          "description": "輸入提醒內容，指定日期和時間。"
+        },
+        "en": {
+          "name": "Smart reminders",
+          "description": "Set reminders like “tomorrow 9:00 meeting” or “in 20 minutes pick up mail”."
+        },
+        "ja": {
+          "name": "リマインダー",
+          "description": "用件と日時を指定してリマインダーを設定します。"
+        },
+        "ko": {
+          "name": "스마트 알림",
+          "description": "일정과 시간을 입력해 알림을 설정해요."
+        },
+        "ru": {
+          "name": "Напоминания",
+          "description": "Укажите событие и время напоминания."
+        }
+      },
       "preview": [],
       "engine_version": ">=0.4.6, <0.5.0",
-      "download_url": "https://github.com/chyinan/Kokoro-Registry/releases/download/packages/smart-reminders-1.0.0.zip",
-      "archive_size": 1713,
-      "sha256": "0a57f6ff5c9cb26f26fec2f4a263f992683d171e5b235b650308cba6bea406da",
+      "download_url": "https://github.com/chyinan/Kokoro-Registry/releases/download/packages/smart-reminders-1.0.1.zip",
+      "archive_size": 2584,
+      "sha256": "b9997042c200df446134bbebf15349638b0b31a29ddc9eb0d8f47f4d45a08d12",
       "trust": "official",
       "trust_source": "https://raw.githubusercontent.com/chyinan/Kokoro-Registry/main/registry/v1/index.json",
       "registry_identity": "github.com/chyinan/Kokoro-Registry/registry-v1",
@@ -352,14 +664,40 @@
       "content_type": "mod",
       "id": "system-monitor",
       "name": "系统监控",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "author": "Kokoro Engine",
       "description": "查看 CPU 与内存的实时占用。",
+      "locales": {
+        "zh": {
+          "name": "系统监控",
+          "description": "查看 CPU 与内存的实时占用。"
+        },
+        "zh-TW": {
+          "name": "系統監控",
+          "description": "即時查看 CPU 與記憶體使用量。"
+        },
+        "en": {
+          "name": "System monitor",
+          "description": "Check CPU and memory usage in real time."
+        },
+        "ja": {
+          "name": "システムモニター",
+          "description": "CPUとメモリの使用状況をリアルタイムで確認できます。"
+        },
+        "ko": {
+          "name": "시스템 모니터",
+          "description": "CPU와 메모리 사용량을 실시간으로 확인해요."
+        },
+        "ru": {
+          "name": "Монитор системы",
+          "description": "Следите за загрузкой процессора и оперативной памяти в реальном времени."
+        }
+      },
       "preview": [],
       "engine_version": ">=0.4.6, <0.5.0",
-      "download_url": "https://github.com/chyinan/Kokoro-Registry/releases/download/packages/system-monitor-1.0.0.zip",
-      "archive_size": 1678,
-      "sha256": "7a96af8c47476ea93eb6e5e3e42a85e139b323d5fcaaf63309a41991b309e761",
+      "download_url": "https://github.com/chyinan/Kokoro-Registry/releases/download/packages/system-monitor-1.0.1.zip",
+      "archive_size": 2563,
+      "sha256": "47ca2a4a72fd5a6ed5162039f80fc50405a4601c2bc2b085dbf0c454fe6e88df",
       "trust": "official",
       "trust_source": "https://raw.githubusercontent.com/chyinan/Kokoro-Registry/main/registry/v1/index.json",
       "registry_identity": "github.com/chyinan/Kokoro-Registry/registry-v1",
@@ -375,14 +713,40 @@
       "content_type": "mod",
       "id": "tidal-blue",
       "name": "潮汐蓝",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "author": "Kokoro Engine",
       "description": "深海蓝底色与清透的冰蓝色按钮。",
+      "locales": {
+        "zh": {
+          "name": "潮汐蓝",
+          "description": "深海蓝底色与清透的冰蓝色按钮。"
+        },
+        "zh-TW": {
+          "name": "潮汐藍",
+          "description": "深海藍底色與淺藍色按鈕。"
+        },
+        "en": {
+          "name": "Tidal Blue",
+          "description": "Deep blue panels with light blue buttons."
+        },
+        "ja": {
+          "name": "潮騒ブルー",
+          "description": "深い海の青と明るい水色のボタン。"
+        },
+        "ko": {
+          "name": "바다빛 블루",
+          "description": "깊은 바다색 배경과 하늘색 버튼을 조합했어요."
+        },
+        "ru": {
+          "name": "Морской прилив",
+          "description": "Глубокий синий фон и голубые кнопки."
+        }
+      },
       "preview": [],
       "engine_version": ">=0.4.6, <0.5.0",
-      "download_url": "https://github.com/chyinan/Kokoro-Registry/releases/download/packages/tidal-blue-1.0.0.zip",
-      "archive_size": 2029,
-      "sha256": "d4593d5994d930670dec58cb7cd254ca814cb4318e897c0647035387ae4c04d6",
+      "download_url": "https://github.com/chyinan/Kokoro-Registry/releases/download/packages/tidal-blue-1.0.1.zip",
+      "archive_size": 2792,
+      "sha256": "f9c0a076d1bde7b20d4c5166ef6b8c92dbc0c70bb3e202ff32cf3f2bcf0781b6",
       "trust": "official",
       "trust_source": "https://raw.githubusercontent.com/chyinan/Kokoro-Registry/main/registry/v1/index.json",
       "registry_identity": "github.com/chyinan/Kokoro-Registry/registry-v1",
@@ -398,14 +762,40 @@
       "content_type": "mod",
       "id": "todo-list",
       "name": "待办清单",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "author": "Kokoro Engine",
       "description": "记录计划、勾选完成事项，查看今日进度。",
+      "locales": {
+        "zh": {
+          "name": "待办清单",
+          "description": "记录计划、勾选完成事项，查看今日进度。"
+        },
+        "zh-TW": {
+          "name": "待辦清單",
+          "description": "記下計畫、勾選完成事項，查看進度。"
+        },
+        "en": {
+          "name": "To-do list",
+          "description": "Add tasks, check them off and see your progress."
+        },
+        "ja": {
+          "name": "やること",
+          "description": "タスクを追加し、完了した項目をチェックして進み具合を確認します。"
+        },
+        "ko": {
+          "name": "할 일",
+          "description": "할 일을 기록하고 완료한 항목을 체크해 진행 상황을 확인해요."
+        },
+        "ru": {
+          "name": "Список дел",
+          "description": "Добавляйте задачи, отмечайте выполненные и следите за прогрессом."
+        }
+      },
       "preview": [],
       "engine_version": ">=0.4.6, <0.5.0",
-      "download_url": "https://github.com/chyinan/Kokoro-Registry/releases/download/packages/todo-list-1.0.0.zip",
-      "archive_size": 1687,
-      "sha256": "a45aa84a8e35473170ca19dd7a76dbf90c5fd83aa594847cc35f159dfed123a7",
+      "download_url": "https://github.com/chyinan/Kokoro-Registry/releases/download/packages/todo-list-1.0.1.zip",
+      "archive_size": 2604,
+      "sha256": "dbcafef882c047fd7c396c383deaaffec5856a0d3a5b83f0fd0e0ada84f9f240",
       "trust": "official",
       "trust_source": "https://raw.githubusercontent.com/chyinan/Kokoro-Registry/main/registry/v1/index.json",
       "registry_identity": "github.com/chyinan/Kokoro-Registry/registry-v1",
@@ -421,14 +811,40 @@
       "content_type": "mod",
       "id": "water-reminders",
       "name": "喝水提醒",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "author": "Kokoro Engine",
       "description": "按间隔提醒喝水，记录当天喝水次数。",
+      "locales": {
+        "zh": {
+          "name": "喝水提醒",
+          "description": "按间隔提醒喝水，记录当天喝水次数。"
+        },
+        "zh-TW": {
+          "name": "喝水提醒",
+          "description": "定時提醒喝水，記錄今天喝了幾杯。"
+        },
+        "en": {
+          "name": "Water breaks",
+          "description": "Schedule water breaks and count the glasses you drink today."
+        },
+        "ja": {
+          "name": "水分補給",
+          "description": "水分補給を定期的に知らせ、今日飲んだ杯数を記録します。"
+        },
+        "ko": {
+          "name": "물 마시기",
+          "description": "물 마실 시간을 알려 주고 오늘 마신 잔 수를 기록해요."
+        },
+        "ru": {
+          "name": "Пить воду",
+          "description": "Получайте напоминания и отмечайте, сколько стаканов воды выпили сегодня."
+        }
+      },
       "preview": [],
       "engine_version": ">=0.4.6, <0.5.0",
-      "download_url": "https://github.com/chyinan/Kokoro-Registry/releases/download/packages/water-reminders-1.0.0.zip",
-      "archive_size": 1693,
-      "sha256": "054613a9cdd3f17442b869f995e50e4024081b5eea7aff131fe30c616f0c01bb",
+      "download_url": "https://github.com/chyinan/Kokoro-Registry/releases/download/packages/water-reminders-1.0.1.zip",
+      "archive_size": 2606,
+      "sha256": "75e2e02e6f862f8c397f45d819747b962e1db074e42f0df3dc8cabd1f6ae816a",
       "trust": "official",
       "trust_source": "https://raw.githubusercontent.com/chyinan/Kokoro-Registry/main/registry/v1/index.json",
       "registry_identity": "github.com/chyinan/Kokoro-Registry/registry-v1",
@@ -444,14 +860,40 @@
       "content_type": "mod",
       "id": "weather-assistant",
       "name": "天气助手",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "author": "Kokoro Engine",
       "description": "手动输入城市，查看气温、风速与降雨概率。",
+      "locales": {
+        "zh": {
+          "name": "天气助手",
+          "description": "手动输入城市，查看气温、风速与降雨概率。"
+        },
+        "zh-TW": {
+          "name": "天氣助手",
+          "description": "輸入城市名稱，查看氣溫、風速與降雨機率。"
+        },
+        "en": {
+          "name": "Weather",
+          "description": "Enter a city to see the temperature, wind speed and chance of rain."
+        },
+        "ja": {
+          "name": "天気",
+          "description": "都市名を入力して気温、風速、降水確率を確認します。"
+        },
+        "ko": {
+          "name": "날씨",
+          "description": "도시를 입력해 기온, 풍속, 강수 확률을 확인해요."
+        },
+        "ru": {
+          "name": "Погода",
+          "description": "Введите город, чтобы узнать температуру, скорость ветра и вероятность дождя."
+        }
+      },
       "preview": [],
       "engine_version": ">=0.4.6, <0.5.0",
-      "download_url": "https://github.com/chyinan/Kokoro-Registry/releases/download/packages/weather-assistant-1.0.0.zip",
-      "archive_size": 1706,
-      "sha256": "6133563885c50ea21562812bb141b19e7331d1292aa1f7bd90302d448f38c09f",
+      "download_url": "https://github.com/chyinan/Kokoro-Registry/releases/download/packages/weather-assistant-1.0.1.zip",
+      "archive_size": 2617,
+      "sha256": "3c1e87509d8388033e0ac3c5b8f459ed5e5718b346d804803e1528e9ccd7a725",
       "trust": "official",
       "trust_source": "https://raw.githubusercontent.com/chyinan/Kokoro-Registry/main/registry/v1/index.json",
       "registry_identity": "github.com/chyinan/Kokoro-Registry/registry-v1",
