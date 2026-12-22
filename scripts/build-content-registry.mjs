@@ -73,7 +73,7 @@ const MAX_SEMVER_NUMBER = 18446744073709551615n;
 const SEMVER_IDENTIFIER = /^[0-9A-Za-z-]+$/;
 const CHARACTER_MANIFEST_FIELDS = new Set([
   'schema_version', 'engine_version', 'id', 'version', 'name', 'description', 'author',
-  'license', 'locale', 'avatar', 'persona', 'greeting', 'example_dialogue', 'assets',
+  'license', 'locale', 'locales', 'avatar', 'persona', 'greeting', 'example_dialogue', 'assets',
   'runtime', 'recommendations',
 ]);
 const CHARACTER_ASSET_FIELDS = new Set(['live2d_model', 'background', 'cue_profile']);
@@ -105,6 +105,7 @@ function validateOptionalField(value, field, predicate, label) {
 }
 
 function validateCharacterManifestValue(value) {
+  if (!validLocales(value?.locales, true)) return invalid('invalid character locales');
   const shape = hasOnlyFields(value, CHARACTER_MANIFEST_FIELDS, 'character manifest');
   if (!shape.valid) return shape;
   if (value.schema_version !== CHARACTER_SCHEMA_VERSION) return invalid('invalid character manifest schema_version');
@@ -171,12 +172,13 @@ function validateCharacterManifestValue(value) {
   return { valid: true };
 }
 
-function validLocales(locales) {
+function validLocales(locales, character = false) {
   if (locales === undefined) return true;
   return isObject(locales) && Object.keys(locales).length <= 64 &&
     Object.entries(locales).every(([tag, copy]) =>
       tag.length >= 2 && tag.length <= 35 && /^[a-z0-9]+(-[a-z0-9]+)*$/i.test(tag) &&
-      isObject(copy) && Object.keys(copy).length === 2 &&
+      isObject(copy) && Object.keys(copy).every(key => ['name', 'description', 'greeting'].includes(key)) &&
+      (copy.greeting === undefined || (character && typeof copy.greeting === 'string' && copy.greeting.trim() && [...copy.greeting].length <= 4096)) &&
       typeof copy.name === 'string' && copy.name.trim() && [...copy.name].length <= 128 &&
       typeof copy.description === 'string' && copy.description.trim() && [...copy.description].length <= 4096);
 }
@@ -407,7 +409,7 @@ function validateRecommendations(value) {
 /** Validate one registry entry without reading from disk. */
 export function validateRegistryEntry(entry) {
   if (entry === null || typeof entry !== 'object' || Array.isArray(entry)) return invalid('entry must be an object');
-  if (!validLocales(entry.locales) || (entry.locales && entry.content_type !== 'mod')) return invalid('invalid registry locales');
+  if (!validLocales(entry.locales, entry.content_type === 'character')) return invalid('invalid registry locales');
   const unknown = Object.keys(entry).find(field => !REGISTRY_ENTRY_FIELDS.has(field));
   if (unknown) return invalid(`entry contains unknown field: ${unknown}`);
   for (const field of ['content_type', 'id', 'name', 'version', 'author', 'description', 'download_url', 'sha256', 'trust', 'trust_source']) {
@@ -597,7 +599,7 @@ export function verifyRegistryArtifact(entry, archive) {
       ? validateCharacterManifestValue(manifest)
       : validateModManifestValue(manifest);
     if (!manifestValidation.valid) return manifestValidation;
-    if (entry.content_type === 'mod' && !isDeepStrictEqual(manifest.locales, entry.locales)) return invalid('mod locales mismatch');
+    if (!isDeepStrictEqual(manifest.locales, entry.locales)) return invalid('content locales mismatch');
     validateManifestReferences(manifest, [...files.keys()], entry.content_type);
     if (manifest.id !== entry.id || manifest.version !== entry.version || manifest.engine_version !== entry.engine_version) return invalid('manifest metadata mismatch');
   } catch (error) {

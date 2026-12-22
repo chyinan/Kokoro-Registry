@@ -38,7 +38,8 @@
             "type": "object", "additionalProperties": false, "required": ["name", "description"],
             "properties": {
               "name": { "type": "string", "minLength": 1, "maxLength": 128 },
-              "description": { "type": "string", "minLength": 1, "maxLength": 4096 }
+              "description": { "type": "string", "minLength": 1, "maxLength": 4096 },
+              "greeting": { "type": "string", "minLength": 1, "maxLength": 4096 }
             }
           }
         },

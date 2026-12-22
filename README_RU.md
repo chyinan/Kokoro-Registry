@@ -18,6 +18,8 @@
 
 [`mods/lunar-desk/mod.json`](mods/lunar-desk/mod.json)
 
+Для персонажей в разделе `locales` файла `character.json` укажите `name`, `description` и при желании `greeting` для каждого языка. [`characters/echo/character.json`](characters/echo/character.json)
+
 ## Публикация
 
 После слияния с веткой `main` GitHub Actions загружает новые версии в релиз `packages`. После проверки файлов автоматически обновляется `registry/v1/index.json`. Задание с ошибкой можно запустить повторно на вкладке Actions. Для отката восстановите исходные файлы ранее опубликованной версии и сохраните доступ к прежним загрузкам.

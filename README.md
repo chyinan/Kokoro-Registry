@@ -18,6 +18,8 @@
 
 [`mods/lunar-desk/mod.json`](mods/lunar-desk/mod.json)
 
+角色包在 `character.json` 的 `locales` 中填写 `name`、`description` 和可选的 `greeting`。 [`characters/echo/character.json`](characters/echo/character.json)
+
 ## 发布
 
 合并到 main 后，GitHub Actions 将新版本上传到 packages Release。校验已发布的文件后，工作流自动更新 `registry/v1/index.json`。失败时可在 Actions 中重新运行。回滚时将源文件恢复到已发布的旧版本，保留历史下载。

@@ -18,6 +18,8 @@ Node.js 22에서 `node scripts/build-content-registry.mjs`를 실행해 매니�
 
 [`mods/lunar-desk/mod.json`](mods/lunar-desk/mod.json)
 
+캐릭터의 `character.json`에서 `locales`에 언어별 `name`, `description`, 선택 사항인 `greeting`을 지정하세요. [`characters/echo/character.json`](characters/echo/character.json)
+
 ## 배포
 
 `main`에 병합하면 GitHub Actions가 새 버전을 `packages` 릴리스에 업로드합니다. 배포 파일 검증이 끝나면 `registry/v1/index.json`을 자동으로 갱신합니다. 실패한 작업은 Actions 탭에서 다시 실행할 수 있습니다. 이전 버전으로 되돌리려면 기존 다운로드를 유지한 채 해당 버전의 소스 파일을 복원하세요.

@@ -18,6 +18,8 @@ In `mod.json`, add a `name` and `description` for each language under `locales`.
 
 [`mods/lunar-desk/mod.json`](mods/lunar-desk/mod.json)
 
+Character packages can declare `name`, `description`, and an optional `greeting` per language in `character.json` under `locales`. [`characters/echo/character.json`](characters/echo/character.json)
+
 ## Publishing
 
 After a merge into `main`, GitHub Actions uploads new versions to the `packages` release. Once it verifies the published files, it updates `registry/v1/index.json`. You can rerun failed jobs from the Actions tab. To roll back, restore the source files from a previously published version and keep historical downloads available.
