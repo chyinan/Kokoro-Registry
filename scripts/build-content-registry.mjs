@@ -783,6 +783,9 @@ export async function buildContentRegistry({ root = resolve(fileURLToPath(new UR
       const source = join(sourceRoot, child.name);
       if (contentType === 'character' && child.name.toLowerCase() === 'template') continue;
       const manifest = await readManifest(source, contentType);
+      if (contentType === 'character' && ['kokoro', 'tsumugi'].includes(manifest.id)) {
+        throw new Error('Bundled character IDs are reserved: ' + manifest.id);
+      }
       const archivePath = join(packageRoot, `${manifest.id}-${manifest.version}.zip`);
       const outputKey = basename(archivePath).toLowerCase();
       if (outputNames.has(outputKey)) throw new Error(`duplicate registry archive output: ${basename(archivePath)}`);
