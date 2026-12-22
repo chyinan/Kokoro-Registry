@@ -124,41 +124,41 @@
     {
       "content_type": "mod",
       "id": "companion-letters",
-      "name": "来自她的信",
-      "version": "1.0.1",
+      "name": "来自TA的信",
+      "version": "1.0.2",
       "author": "Kokoro Engine",
       "description": "挑选一段共同记忆，请角色写信，保存在本地信箱。",
       "locales": {
         "zh": {
-          "name": "来自她的信",
+          "name": "来自TA的信",
           "description": "挑选一段共同记忆，请角色写信，保存在本地信箱。"
         },
         "zh-TW": {
-          "name": "來自她的信",
+          "name": "來自TA的信",
           "description": "選一段共同記憶，請角色寫信，收藏在本機信箱。"
         },
         "en": {
-          "name": "A letter from her",
+          "name": "A letter from your companion",
           "description": "Choose a shared memory and save a personal letter from your companion in your local inbox."
         },
         "ja": {
-          "name": "彼女からの手紙",
+          "name": "あの人からの手紙",
           "description": "思い出を一つ選び、キャラクターからの手紙を端末の受信箱に保存します。"
         },
         "ko": {
-          "name": "그녀의 편지",
+          "name": "그 사람의 편지",
           "description": "추억을 고르면 캐릭터가 편지를 써서 기기의 편지함에 저장해요."
         },
         "ru": {
-          "name": "Письма от неё",
+          "name": "Письма от персонажа",
           "description": "Выберите общее воспоминание и сохраните письмо персонажа на устройстве."
         }
       },
       "preview": [],
       "engine_version": ">=0.4.6, <0.5.0",
-      "download_url": "https://github.com/chyinan/Kokoro-Registry/releases/download/packages/companion-letters-1.0.1.zip",
-      "archive_size": 2760,
-      "sha256": "fcc30fe2f76a595b34a74433cb4f7f597dddecd0ebecb8d5694e31d75ed74d83",
+      "download_url": "https://github.com/chyinan/Kokoro-Registry/releases/download/packages/companion-letters-1.0.2.zip",
+      "archive_size": 2787,
+      "sha256": "6db74ca227b3f5fa0281bba090c937a19cfd764375306ac1df9c40288133e6ab",
       "trust": "official",
       "trust_source": "https://raw.githubusercontent.com/chyinan/Kokoro-Registry/main/registry/v1/index.json",
       "registry_identity": "github.com/chyinan/Kokoro-Registry/registry-v1",
