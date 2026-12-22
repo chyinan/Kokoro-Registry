@@ -14,6 +14,10 @@
 
 Node.js 22 で `node scripts/build-content-registry.mjs` を実行し、マニフェスト、パス、素材、ファイルサイズ、SHA-256 を検証します。プルリクエストにはソースファイルのみを含め、用途、必要な権限、対応バージョンを記載してください。メンテナーがライセンスと動作を確認してからマージします。
 
+`mod.json` の `locales` に言語ごとの `name` と `description` を指定します。言語タグ、基本言語、最上位の既定値の順で表示します。
+
+[`mods/lunar-desk/mod.json`](mods/lunar-desk/mod.json)
+
 ## 公開
 
 `main` へのマージ後、GitHub Actions が新しいバージョンを `packages` リリースにアップロードします。公開ファイルの検証が済むと、`registry/v1/index.json` が自動で更新されます。失敗した場合は Actions タブから再実行できます。以前のバージョンに戻すには、過去のダウンロードを残したまま、そのバージョンのソースファイルを復元してください。

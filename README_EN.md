@@ -14,6 +14,10 @@ Put characters in `characters/<id>/` and themes or extensions in `mods/<id>/`. S
 
 With Node.js 22, run `node scripts/build-content-registry.mjs` to check manifests, paths, assets, archive sizes, and SHA-256 checksums. Submit only source files in your pull request. Describe what the package does, which permissions it needs, and which engine versions it supports. Maintainers review licensing and test the package before merging.
 
+In `mod.json`, add a `name` and `description` for each language under `locales`. The market and installed list try the exact tag, the base language, then the top-level defaults.
+
+[`mods/lunar-desk/mod.json`](mods/lunar-desk/mod.json)
+
 ## Publishing
 
 After a merge into `main`, GitHub Actions uploads new versions to the `packages` release. Once it verifies the published files, it updates `registry/v1/index.json`. You can rerun failed jobs from the Actions tab. To roll back, restore the source files from a previously published version and keep historical downloads available.

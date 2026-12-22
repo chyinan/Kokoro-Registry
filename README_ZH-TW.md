@@ -14,6 +14,10 @@
 
 使用 Node.js 22 執行 `node scripts/build-content-registry.mjs`，檢查套件清單、路徑、資源、檔案大小及 SHA-256。PR 只提交原始檔，並說明用途、權限及相容版本。維護者會在合併前檢查授權及實際執行效果。
 
+在 `mod.json` 的 `locales` 中為各語言填寫 `name` 和 `description`。依序使用完整語言標籤、主要語言和頂層預設值。
+
+[`mods/lunar-desk/mod.json`](mods/lunar-desk/mod.json)
+
 ## 發布
 
 合併到 `main` 後，GitHub Actions 會將新版本上傳至 `packages` 發行頁面。驗證發布的檔案後，工作流程會自動更新 `registry/v1/index.json`。若發布失敗，可在 Actions 中重新執行。若需回復舊版，請將原始檔還原至先前發布的版本，保留歷史下載。

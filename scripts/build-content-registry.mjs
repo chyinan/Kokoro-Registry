@@ -1,6 +1,7 @@
 // pattern: Imperative Shell
 
 import { createHash } from 'node:crypto';
+import { isDeepStrictEqual } from 'node:util';
 import { lstat, readFile, readdir, mkdir, writeFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { basename, dirname, extname, join, relative, resolve, sep } from 'node:path';
@@ -26,7 +27,7 @@ const SHA256_PATTERN = /^[a-f0-9]{64}$/;
 const TRUST_LABELS = new Set(['official', 'community', 'unverified']);
 const CONTENT_TYPES = new Set(['character', 'mod']);
 const REGISTRY_ENTRY_FIELDS = new Set([
-  'content_type', 'id', 'name', 'version', 'author', 'description', 'preview',
+  'content_type', 'id', 'name', 'version', 'author', 'description', 'locales', 'preview',
   'engine_version', 'download_url', 'archive_size', 'sha256', 'trust', 'trust_source',
   'registry_identity', 'permissions', 'recommendations',
 ]);
@@ -170,11 +171,22 @@ function validateCharacterManifestValue(value) {
   return { valid: true };
 }
 
+function validLocales(locales) {
+  if (locales === undefined) return true;
+  return isObject(locales) && Object.keys(locales).length <= 64 &&
+    Object.entries(locales).every(([tag, copy]) =>
+      tag.length >= 2 && tag.length <= 35 && /^[a-z0-9]+(-[a-z0-9]+)*$/i.test(tag) &&
+      isObject(copy) && Object.keys(copy).length === 2 &&
+      typeof copy.name === 'string' && copy.name.trim() && [...copy.name].length <= 128 &&
+      typeof copy.description === 'string' && copy.description.trim() && [...copy.description].length <= 4096);
+}
+
 function validateModManifestValue(value) {
   if (!isObject(value)) return invalid('mod manifest must be an object');
   for (const field of ['id', 'name', 'version', 'description']) {
     if (typeof value[field] !== 'string' || value[field].trim() === '') return invalid(`invalid mod manifest ${field}`);
   }
+  if (!validLocales(value.locales)) return invalid('invalid mod locales');
   if (!ID_PATTERN.test(value.id)) return invalid('invalid mod manifest id');
   if (!isValidSemVer(value.version)) return invalid('invalid mod manifest version');
   if (value.engine_version !== undefined && value.engine_version !== null && !isValidEngineRange(value.engine_version)) return invalid('invalid mod manifest engine_version');
@@ -395,6 +407,7 @@ function validateRecommendations(value) {
 /** Validate one registry entry without reading from disk. */
 export function validateRegistryEntry(entry) {
   if (entry === null || typeof entry !== 'object' || Array.isArray(entry)) return invalid('entry must be an object');
+  if (!validLocales(entry.locales) || (entry.locales && entry.content_type !== 'mod')) return invalid('invalid registry locales');
   const unknown = Object.keys(entry).find(field => !REGISTRY_ENTRY_FIELDS.has(field));
   if (unknown) return invalid(`entry contains unknown field: ${unknown}`);
   for (const field of ['content_type', 'id', 'name', 'version', 'author', 'description', 'download_url', 'sha256', 'trust', 'trust_source']) {
@@ -584,6 +597,7 @@ export function verifyRegistryArtifact(entry, archive) {
       ? validateCharacterManifestValue(manifest)
       : validateModManifestValue(manifest);
     if (!manifestValidation.valid) return manifestValidation;
+    if (entry.content_type === 'mod' && !isDeepStrictEqual(manifest.locales, entry.locales)) return invalid('mod locales mismatch');
     validateManifestReferences(manifest, [...files.keys()], entry.content_type);
     if (manifest.id !== entry.id || manifest.version !== entry.version || manifest.engine_version !== entry.engine_version) return invalid('manifest metadata mismatch');
   } catch (error) {
@@ -702,6 +716,7 @@ function registryEntry(manifest, contentType, archive, sourceUrl, packageBaseUrl
     version: manifest.version,
     author: manifest.author ?? 'Kokoro Engine',
     description: manifest.description,
+    ...(manifest.locales ? { locales: manifest.locales } : {}),
     // Package-relative assets are inside the ZIP and cannot be linked from a
     // published registry page. Leave preview empty until a real public asset
     // URL exists; never emit a URL that points to `<archive>.zip/avatar.webp`.
