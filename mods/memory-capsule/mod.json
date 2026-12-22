@@ -1,0 +1,10 @@
+{
+  "id": "memory-capsule",
+  "name": "记忆胶囊",
+  "description": "给未来的自己留一段话，到约定的日期再开启。",
+  "version": "1.0.0",
+  "engine_version": ">=0.4.6, <0.5.0",
+  "layout": "companion.json",
+  "scripts": [],
+  "permissions": []
+}

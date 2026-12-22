@@ -1,0 +1,10 @@
+{
+  "id": "music-companion",
+  "name": "音乐陪听",
+  "description": "读取当前曲名和歌手，邀请角色聊聊这首歌。",
+  "version": "1.0.0",
+  "engine_version": ">=0.4.6, <0.5.0",
+  "layout": "companion.json",
+  "scripts": [],
+  "permissions": []
+}

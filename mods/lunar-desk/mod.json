@@ -1,0 +1,10 @@
+{
+  "id": "lunar-desk",
+  "name": "月海书桌",
+  "version": "1.1.0",
+  "description": "淡紫色高光与深蓝紫色面板。",
+  "engine_version": ">=0.4.6, <0.5.0",
+  "theme": "theme.json",
+  "permissions": [],
+  "scripts": []
+}

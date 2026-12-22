@@ -1,0 +1,10 @@
+{
+  "id": "rose-mist",
+  "name": "蔷薇薄雾",
+  "version": "1.0.0",
+  "description": "雾粉色高光与暗莓色面板，给夜晚的对话一点暖意。",
+  "engine_version": ">=0.4.6, <0.5.0",
+  "theme": "theme.json",
+  "permissions": [],
+  "scripts": []
+}

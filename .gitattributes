@@ -1,0 +1,5 @@
+characters/** -text
+mods/** -text
+*.mjs text eol=lf
+*.yml text eol=lf
+registry/** text eol=lf

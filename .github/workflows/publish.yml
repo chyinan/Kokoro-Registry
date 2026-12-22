@@ -1,0 +1,56 @@
+name: Content registry
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/build-content-registry.mjs
+      - name: Keep published versions immutable
+        if: github.event_name == 'pull_request'
+        run: |
+          git show HEAD:registry/v1/index.json > "$RUNNER_TEMP/previous.json"
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          const read = path => JSON.parse(fs.readFileSync(path)).entries;
+          const old = read(process.env.RUNNER_TEMP+'/previous.json');
+          for (const e of read('registry/v1/index.json')) {
+            if(old.some(a => a.id === e.id && a.version === e.version && a.sha256 !== e.sha256)) throw Error('Bump version: '+e.id);
+          }
+          JS
+  publish:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && github.repository == 'chyinan/Kokoro-Registry'
+    needs: validate
+    runs-on: ubuntu-latest
+    concurrency: registry-publish
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Upload and verify release assets
+        run: node scripts/publish-packages.mjs
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: Promote verified index
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f registry/v1/index.json
+          if ! git diff --cached --quiet; then
+            git commit -m 'Publish verified content index'
+            git push origin HEAD:main
+          fi

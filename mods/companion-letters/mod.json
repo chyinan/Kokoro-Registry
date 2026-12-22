@@ -1,0 +1,10 @@
+{
+  "id": "companion-letters",
+  "name": "来自她的信",
+  "description": "挑选一段共同记忆，请角色写信，保存在本地信箱。",
+  "version": "1.0.0",
+  "engine_version": ">=0.4.6, <0.5.0",
+  "layout": "companion.json",
+  "scripts": [],
+  "permissions": []
+}

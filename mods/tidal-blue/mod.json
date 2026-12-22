@@ -1,0 +1,10 @@
+{
+  "id": "tidal-blue",
+  "name": "潮汐蓝",
+  "version": "1.0.0",
+  "description": "深海蓝底色与清透的冰蓝色按钮。",
+  "engine_version": ">=0.4.6, <0.5.0",
+  "theme": "theme.json",
+  "permissions": [],
+  "scripts": []
+}

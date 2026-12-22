@@ -1,0 +1,10 @@
+{
+  "id": "smart-reminders",
+  "name": "智能提醒",
+  "description": "用“明天 9:00 开会”或“20分钟后取快递”设置提醒。",
+  "version": "1.0.0",
+  "engine_version": ">=0.4.6, <0.5.0",
+  "layout": "companion.json",
+  "scripts": [],
+  "permissions": []
+}

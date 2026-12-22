@@ -1,0 +1,10 @@
+{
+  "id": "todo-list",
+  "name": "待办清单",
+  "description": "记录计划、勾选完成事项，查看今日进度。",
+  "version": "1.0.0",
+  "engine_version": ">=0.4.6, <0.5.0",
+  "layout": "companion.json",
+  "scripts": [],
+  "permissions": []
+}

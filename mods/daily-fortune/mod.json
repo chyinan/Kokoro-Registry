@@ -1,0 +1,10 @@
+{
+  "id": "daily-fortune",
+  "name": "每日抽签",
+  "description": "每天抽一支签，收下角色给你的小建议。",
+  "version": "1.0.0",
+  "engine_version": ">=0.4.6, <0.5.0",
+  "layout": "companion.json",
+  "scripts": [],
+  "permissions": []
+}

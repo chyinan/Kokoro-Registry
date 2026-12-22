@@ -1,0 +1,10 @@
+{
+  "id": "amber-break",
+  "name": "琥珀午后",
+  "version": "1.1.0",
+  "description": "琥珀色高光与暖棕色面板。",
+  "engine_version": ">=0.4.6, <0.5.0",
+  "theme": "theme.json",
+  "permissions": [],
+  "scripts": []
+}
