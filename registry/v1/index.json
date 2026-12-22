@@ -7,14 +7,46 @@
       "content_type": "character",
       "id": "echo",
       "name": "回声",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "author": "Kokoro Engine",
       "description": "深夜电台主持人，用一首歌聊聊今天。",
+      "locales": {
+        "zh": {
+          "name": "回声",
+          "greeting": "晚上好，这里是回声电台。今天的心情，你会给它选哪首歌？",
+          "description": "深夜电台主持人，用一首歌聊聊今天。"
+        },
+        "zh-TW": {
+          "name": "回聲",
+          "greeting": "晚安，這裡是回聲電台。你會選哪首歌來形容今天的心情？",
+          "description": "和深夜電台主持人用一首歌聊聊今天。"
+        },
+        "en": {
+          "name": "Echo",
+          "greeting": "Good evening, you’re listening to Echo Radio. What song would you pick for the mood you’re in tonight?",
+          "description": "Talk about your day through a song with a late-night radio host."
+        },
+        "ja": {
+          "name": "エコー",
+          "greeting": "こんばんは、エコーラジオです。今日の気分にぴったりの一曲、何を選びますか？",
+          "description": "深夜ラジオのパーソナリティと、一曲を通して今日を振り返ります。"
+        },
+        "ko": {
+          "name": "에코",
+          "greeting": "안녕하세요, 에코 라디오입니다. 오늘의 기분을 노래 한 곡으로 표현한다면 어떤 곡을 고르실래요?",
+          "description": "심야 라디오 진행자와 노래 한 곡으로 오늘을 돌아봐요."
+        },
+        "ru": {
+          "name": "Эхо",
+          "greeting": "Добрый вечер! В эфире радио «Эхо». Какая песня лучше всего передаёт ваше настроение сегодня?",
+          "description": "Обсудите прошедший день с ведущим ночного радио, выбрав одну песню."
+        }
+      },
       "preview": [],
       "engine_version": ">=0.4.6, <0.5.0",
-      "download_url": "https://github.com/chyinan/Kokoro-Registry/releases/download/packages/echo-1.0.0.zip",
-      "archive_size": 2148,
-      "sha256": "98d6a1c4e7a51fde3dc0cc5ef5c14e1ed3e6b326e546b74065af3fa8208661e7",
+      "download_url": "https://github.com/chyinan/Kokoro-Registry/releases/download/packages/echo-1.0.1.zip",
+      "archive_size": 3810,
+      "sha256": "6cde15dbdbc5307a83555b48b47c33909926585cf68490eb35f67a2464690ef1",
       "trust": "official",
       "trust_source": "https://raw.githubusercontent.com/chyinan/Kokoro-Registry/main/registry/v1/index.json",
       "registry_identity": "github.com/chyinan/Kokoro-Registry/registry-v1",
@@ -30,14 +62,46 @@
       "content_type": "character",
       "id": "mio",
       "name": "澪",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "author": "Kokoro Engine",
       "description": "日语会话陪练，每轮只学一句。",
+      "locales": {
+        "zh": {
+          "name": "澪",
+          "greeting": "欢迎光临！今天想试着用日语点杯什么？",
+          "description": "日语会话陪练，每轮只学一句。"
+        },
+        "zh-TW": {
+          "name": "澪",
+          "greeting": "歡迎光臨！今天想試著用日語點杯什麼？",
+          "description": "日語會話陪練，每次學一句。"
+        },
+        "en": {
+          "name": "Mio",
+          "greeting": "Welcome to the café! What drink would you like to try ordering in Japanese today?",
+          "description": "Practice everyday Japanese, one sentence at a time."
+        },
+        "ja": {
+          "name": "澪",
+          "greeting": "いらっしゃい！今日は日本語でどんな飲み物を注文してみたいですか？",
+          "description": "日常の日本語を一文ずつ練習します。"
+        },
+        "ko": {
+          "name": "미오",
+          "greeting": "어서 오세요! 오늘은 어떤 음료를 일본어로 주문해 볼까요?",
+          "description": "일본어 일상 회화를 한 번에 한 문장씩 연습해요."
+        },
+        "ru": {
+          "name": "Мио",
+          "greeting": "Добро пожаловать в кафе! Какой напиток попробуем сегодня заказать по-японски?",
+          "description": "Практикуйте разговорный японский по одной фразе за раз."
+        }
+      },
       "preview": [],
       "engine_version": ">=0.4.6, <0.5.0",
-      "download_url": "https://github.com/chyinan/Kokoro-Registry/releases/download/packages/mio-1.0.0.zip",
-      "archive_size": 2111,
-      "sha256": "32ce104617f625a73943b95e949a4946ba93de813e65f6a5088609acc72093f8",
+      "download_url": "https://github.com/chyinan/Kokoro-Registry/releases/download/packages/mio-1.0.1.zip",
+      "archive_size": 3496,
+      "sha256": "0e7b2bbc15e0f065e453c0f5acd691b9016743452532a35ddff85cacf1ce8e45",
       "trust": "official",
       "trust_source": "https://raw.githubusercontent.com/chyinan/Kokoro-Registry/main/registry/v1/index.json",
       "registry_identity": "github.com/chyinan/Kokoro-Registry/registry-v1",
@@ -53,14 +117,46 @@
       "content_type": "character",
       "id": "quill",
       "name": "墨羽",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "author": "Kokoro Engine",
       "description": "互动故事搭档，一起写一座会移动的城市。",
+      "locales": {
+        "zh": {
+          "name": "墨羽",
+          "greeting": "车站刚刚长出了翅膀。你手里的车票上，目的地一栏开始浮现字迹。你想看清它，还是先上车？",
+          "description": "互动故事搭档，一起写一座会移动的城市。"
+        },
+        "zh-TW": {
+          "name": "墨羽",
+          "greeting": "車站剛剛長出了翅膀。你手裡的車票上，目的地一欄開始浮現字跡。你想看清楚，還是先上車？",
+          "description": "一起寫互動故事，探索一座會移動的城市。"
+        },
+        "en": {
+          "name": "Quill",
+          "greeting": "The station just sprouted wings. Letters are appearing in the destination box on your ticket. Do you stop to read them or jump aboard?",
+          "description": "Co-write an interactive story about a city that moves."
+        },
+        "ja": {
+          "name": "墨羽",
+          "greeting": "駅に翼が生えた。手の中の切符に、行き先の文字が浮かび始める。読み終えるのを待つ？ それとも先に乗る？",
+          "description": "動く街を舞台に、選択で展開が変わる物語を一緒に書きます。"
+        },
+        "ko": {
+          "name": "묵우",
+          "greeting": "방금 기차역에 날개가 돋았어. 손에 쥔 표의 목적지 칸에 글자가 떠오르기 시작해. 다 읽고 갈래, 아니면 일단 올라탈래?",
+          "description": "움직이는 도시를 배경으로 함께 이야기를 써요."
+        },
+        "ru": {
+          "name": "Перо",
+          "greeting": "У вокзала вдруг выросли крылья. На билете проступает название станции назначения. Попробуешь его прочесть или сразу прыгнешь в поезд?",
+          "description": "Вместе сочиняйте историю о городе, который умеет двигаться."
+        }
+      },
       "preview": [],
       "engine_version": ">=0.4.6, <0.5.0",
-      "download_url": "https://github.com/chyinan/Kokoro-Registry/releases/download/packages/quill-1.0.0.zip",
-      "archive_size": 2201,
-      "sha256": "91bb69d25eab08411d37ca38e857cbdbc0603573261d8c410186679514448940",
+      "download_url": "https://github.com/chyinan/Kokoro-Registry/releases/download/packages/quill-1.0.1.zip",
+      "archive_size": 4114,
+      "sha256": "e828afa733c967a4cfb5ed87b091c02e3e6ad7a2a3ee387333ad4b32fe4c1ade",
       "trust": "official",
       "trust_source": "https://raw.githubusercontent.com/chyinan/Kokoro-Registry/main/registry/v1/index.json",
       "registry_identity": "github.com/chyinan/Kokoro-Registry/registry-v1",
