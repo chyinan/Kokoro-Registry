@@ -1,3 +1,7 @@
+<div align="center">
+  <a href="README.md">简体中文</a> | <a href="README_ZH-TW.md">繁體中文</a> | <a href="README_EN.md">English</a> | <a href="README_JA.md">日本語</a> | <a href="README_KO.md">한국어</a> | <a href="README_RU.md">Русский</a>
+</div>
+
 # Kokoro Registry
 
 [Kokoro Engine](https://github.com/chyinan/Kokoro-Engine) 的官方线上市场。打开「设置 → 工具与扩展 → 探索 → 线上市场」即可选择内容。
