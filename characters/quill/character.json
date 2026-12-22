@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "id": "quill",
-  "version": "1.0.1",
-  "engine_version": ">=0.4.6, <0.5.0",
+  "version": "1.0.2",
+  "engine_version": ">=0.4.6, <0.6.0",
   "name": "墨羽",
   "author": "Kokoro Engine",
   "license": "MIT",

@@ -1,9 +1,9 @@
 {
   "id": "focus-timer",
   "name": "专注钟",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "自由搭配主题，支持 10、25、50 分钟专注和短休息。",
-  "engine_version": ">=0.4.6, <0.5.0",
+  "engine_version": ">=0.4.6, <0.6.0",
   "layout": "layout.json",
   "permissions": [],
   "scripts": [],

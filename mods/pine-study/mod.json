@@ -1,9 +1,9 @@
 {
   "id": "pine-study",
   "name": "松间自习室",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "description": "松绿色高光与深绿面板。",
-  "engine_version": ">=0.4.6, <0.5.0",
+  "engine_version": ">=0.4.6, <0.6.0",
   "theme": "theme.json",
   "permissions": [],
   "scripts": [],
