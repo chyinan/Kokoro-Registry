@@ -20,6 +20,12 @@
 
 角色包在 `character.json` 的 `locales` 中填写 `name`、`description` 和可选的 `greeting`。 [`characters/echo/character.json`](characters/echo/character.json)
 
+### 自带 VRM 的角色包
+
+在角色目录根部放一份 **`model.vrm`**（自包含 VRM 0.x/1.0，最多 256 MiB），在 `LICENSE` 中说明模型作者、来源及再分发许可。打包器自动在 ZIP 的 `character.json` 中填写 `runtime.vrm_model` 内容 ID，不修改创作者的原始卡片。勿填本地路径或下载链接；若手写 ID，必须与模型字节匹配。只有角色卡、不带模型的旧包无需改动。
+
+模型变化时提升角色包版本，在 `engine_version` 中排除尚不支持该功能的旧引擎。角色包其余 ZIP 内容仍限 64 MiB，整个 ZIP 上限 320 MiB；MOD 的规则不变。容量较大的资产还需满足源代码托管方的单文件限制。可自行托管**完整版本化 ZIP**，通过客户端既有的社区 HTTPS 导入测试；不要把大型模型提交到引擎本体。这里并未上线网页投稿或 Steam Workshop。
+
 ## 发布
 
 合并到 main 后，GitHub Actions 将新版本上传到 packages Release。校验已发布的文件后，工作流自动更新 `registry/v1/index.json`。失败时可在 Actions 中重新运行。回滚时将源文件恢复到已发布的旧版本，保留历史下载。
