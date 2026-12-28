@@ -25,3 +25,7 @@ Character packages can declare `name`, `description`, and an optional `greeting`
 After a merge into `main`, GitHub Actions uploads new versions to the `packages` release. Once it verifies the published files, it updates `registry/v1/index.json`. You can rerun failed jobs from the Actions tab. To roll back, restore the source files from a previously published version and keep historical downloads available.
 
 See each package’s license file for the scope of the MIT license.
+
+### Self-contained VRM characters
+
+Add a redistributable `model.vrm` at the character package root and document the model license, creator and source in the root license notice. The builder stamps the content ID into `runtime.vrm_model` in the ZIP only. Bump the package version when changing the avatar; exclude older clients in `engine_version`. Card-only packages and standalone library IDs remain supported. The model is limited to 256 MiB; non-model ZIP bytes keep their 64 MiB budget. This does not increase MOD limits or permissions.

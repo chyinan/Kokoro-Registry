@@ -16,6 +16,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - run: node --test scripts/vrm-packages.test.mjs
       - run: node scripts/build-content-registry.mjs
       - name: Keep published versions immutable
         if: github.event_name == 'pull_request'

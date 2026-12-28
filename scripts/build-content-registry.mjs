@@ -20,6 +20,8 @@ export const MAX_CHARACTER_TOTAL_BYTES = 128 * 1024 * 1024;
 export const MAX_MOD_FILE_BYTES = 10 * 1024 * 1024;
 export const MAX_MOD_TOTAL_BYTES = 50 * 1024 * 1024;
 // Keep generated artifacts below the strictest registry installer download cap.
+export const MAX_VRM_BYTES = 256 * 1024 * 1024;
+const BUNDLED_VRM = 'model.vrm';
 export const MAX_ARCHIVE_BYTES = 64 * 1024 * 1024;
 
 const ID_PATTERN = /^[a-z0-9](?:[a-z0-9-]{0,62}[a-z0-9])?$/;
@@ -78,7 +80,7 @@ const CHARACTER_MANIFEST_FIELDS = new Set([
 ]);
 const CHARACTER_ASSET_FIELDS = new Set(['live2d_model', 'background', 'cue_profile']);
 const CHARACTER_RUNTIME_FIELDS = new Set([
-  'live2d_model', 'background', 'cue_profile', 'tts', 'response_language', 'proactive_enabled',
+  'live2d_model', 'vrm_model', 'background', 'cue_profile', 'tts', 'response_language', 'proactive_enabled',
 ]);
 const CHARACTER_TTS_FIELDS = new Set([
   'enabled', 'provider_type', 'provider_id', 'local_preset', 'voice', 'speed', 'pitch',
@@ -134,6 +136,8 @@ function validateCharacterManifestValue(value) {
       const result = validateOptionalField(value.runtime[field], field, (candidate) => typeof candidate === 'string' && candidate.trim() !== '', 'character manifest runtime');
       if (!result.valid) return result;
     }
+    const vrm = validateOptionalField(value.runtime.vrm_model, 'vrm_model', id => typeof id === 'string' && /^[a-f0-9]{64}$/.test(id), 'character manifest runtime.vrm_model');
+    if (!vrm.valid) return vrm;
     const proactive = validateOptionalField(value.runtime.proactive_enabled, 'proactive_enabled', (candidate) => typeof candidate === 'boolean', 'character manifest runtime');
     if (!proactive.valid) return proactive;
     if (value.runtime.tts !== undefined && value.runtime.tts !== null) {
@@ -302,7 +306,7 @@ function isRootLicenseName(value) {
 
 function isSupportedCharacterFile(value) {
   const lower = value.toLowerCase();
-  if (lower === 'character.json' || lower === 'cues.json' || basename(lower) === 'license' || basename(lower).startsWith('license.')) return true;
+  if (value === BUNDLED_VRM || lower === 'character.json' || lower === 'cues.json' || basename(lower) === 'license' || basename(lower).startsWith('license.')) return true;
   return CHARACTER_ALLOWED_SUFFIXES.some(suffix => lower.endsWith(suffix));
 }
 
@@ -342,6 +346,10 @@ export function validateContentFileSizes(files, contentType) {
         ? file.data.byteLength
         : NaN;
     if (!Number.isSafeInteger(size) || size < 0) return invalid(`invalid ${contentType} file size: ${file?.name ?? '<unknown>'}`);
+    if (isCharacter && file.name === BUNDLED_VRM) {
+      if (size < 1 || size > MAX_VRM_BYTES) return invalid('model.vrm must be 1 byte to 256 MiB');
+      continue;
+    }
     if (size > perFileLimit) return invalid(`${contentType} file exceeds the 10 MiB limit: ${file?.name ?? '<unknown>'}`);
     total += size;
     if (!Number.isSafeInteger(total) || total > totalLimit) return invalid(`${contentType} package exceeds the ${totalLimit / (1024 * 1024)} MiB total size limit`);
@@ -427,7 +435,7 @@ export function validateRegistryEntry(entry) {
     return invalid('invalid download_url');
   }
   if (basename(download.pathname) !== archiveName(entry)) return invalid('download URL basename mismatch');
-  if (!Number.isInteger(entrySize(entry)) || entrySize(entry) <= 0 || entrySize(entry) > MAX_ARCHIVE_BYTES) return invalid('invalid archive size');
+  if (!Number.isInteger(entrySize(entry)) || entrySize(entry) <= 0 || entrySize(entry) > MAX_ARCHIVE_BYTES + (entry.content_type === 'character' ? MAX_VRM_BYTES : 0)) return invalid('invalid archive size');
   if (!SHA256_PATTERN.test(entry.sha256)) return invalid('invalid sha256');
   if (!TRUST_LABELS.has(entry.trust)) return invalid('invalid trust label');
   if (!isValidHttpsUrl(entry.trust_source)) return invalid('invalid trust_source');
@@ -563,13 +571,14 @@ export function verifyRegistryArtifact(entry, archive) {
   if (!Buffer.isBuffer(archive)) return invalid('archive must be a Buffer');
   const entryValidation = validateRegistryEntry(entry);
   if (!entryValidation.valid) return entryValidation;
-  if (archive.length > MAX_ARCHIVE_BYTES) return invalid('archive exceeds the 64 MiB download limit');
   if (archive.length !== entrySize(entry)) return invalid('archive size mismatch');
   if (createHash('sha256').update(archive).digest('hex') !== entry.sha256) return invalid('archive checksum mismatch');
   try {
     const download = new URL(entry.download_url);
     if (basename(download.pathname) !== archiveName(entry)) return invalid('download URL basename mismatch');
     const files = readStoredZip(archive);
+    const model = entry.content_type === 'character' ? files.get(BUNDLED_VRM) : undefined;
+    if (archive.length - (model?.length ?? 0) > MAX_ARCHIVE_BYTES) return invalid('non-VRM archive data exceeds 64 MiB');
     const fileEntries = [...files.entries()].map(([name, data]) => ({ name, data, size: data.length }));
     const filePolicy = validateContentFileNames(fileEntries.map((file) => file.name), entry.content_type);
     if (!filePolicy.valid) return filePolicy;
@@ -599,6 +608,13 @@ export function verifyRegistryArtifact(entry, archive) {
       ? validateCharacterManifestValue(manifest)
       : validateModManifestValue(manifest);
     if (!manifestValidation.valid) return manifestValidation;
+    if (model && (model.length < 28 || model.toString('ascii', 0, 4) !== 'glTF'
+      || model.readUInt32LE(4) !== 2 || model.readUInt32LE(8) !== model.length)) {
+      return invalid('model.vrm must be a binary glTF 2.0 file');
+    }
+    if (model && createHash('sha256').update(model).digest('hex') !== manifest.runtime?.vrm_model) {
+      return invalid('runtime.vrm_model does not match bundled model.vrm');
+    }
     if (!isDeepStrictEqual(manifest.locales, entry.locales)) return invalid('content locales mismatch');
     validateManifestReferences(manifest, [...files.keys()], entry.content_type);
     if (manifest.id !== entry.id || manifest.version !== entry.version || manifest.engine_version !== entry.engine_version) return invalid('manifest metadata mismatch');
@@ -619,7 +635,7 @@ async function collectFiles(root, contentType) {
       else if (entry.isSymbolicLink() || !entry.isFile()) throw new Error(`registry source contains symlink or non-regular file: ${relative(root, fullPath)}`);
       else {
         const relativePath = relative(root, fullPath).split(sep).join('/');
-        result.push({ name: relativePath, data: await readFile(fullPath) });
+        result.push({ name: relativePath, path: fullPath, size: (await lstat(fullPath)).size });
       }
     }
   }
@@ -639,6 +655,11 @@ async function collectFiles(root, contentType) {
   if (!policy.valid) throw new Error(policy.error);
   const sizePolicy = validateContentFileSizes(result, contentType);
   if (!sizePolicy.valid) throw new Error(sizePolicy.error);
+  // Check filesystem lengths before allocating a model-sized buffer.
+  for (const file of result) {
+    file.data = await readFile(file.path);
+    if (file.data.length !== file.size) throw new Error('source changed during packaging: ' + file.name);
+  }
   return result;
 }
 
@@ -695,10 +716,20 @@ function validateManifestReferences(manifest, files, contentType = manifest?.sch
 
 async function buildArchive(root, contentType, manifest) {
   const files = await collectFiles(root, contentType);
+  const model = contentType === 'character' ? files.find(file => file.name === BUNDLED_VRM) : undefined;
+  if (model) {
+    const id = createHash('sha256').update(model.data).digest('hex');
+    if (manifest.runtime?.vrm_model != null && manifest.runtime.vrm_model !== id) {
+      throw new Error('runtime.vrm_model does not match bundled model.vrm');
+    }
+    // Stamp the archive only, never rewrite the creator's source.
+    const embedded = { ...manifest, runtime: { ...manifest.runtime, vrm_model: id } };
+    files.find(file => file.name === 'character.json').data = Buffer.from(JSON.stringify(embedded, null, 2) + '\n');
+  }
   validateManifestReferences(manifest, files.map(file => file.name), contentType);
   files.sort((left, right) => left.name < right.name ? -1 : left.name > right.name ? 1 : 0);
   const archive = zipStored(files);
-  if (archive.length > MAX_ARCHIVE_BYTES) throw new Error('archive exceeds the 64 MiB download limit');
+  if (archive.length - (model?.data.length ?? 0) > MAX_ARCHIVE_BYTES) throw new Error('non-VRM archive data exceeds 64 MiB');
   return archive;
 }
 
